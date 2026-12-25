@@ -1,4 +1,1209 @@
-/* ===== DARK IA · Intro 2.0 — pegar AL FINAL de styles.css ===== */
+
+/* =========================================
+   DARK IA 1.0 — CYBER INTERFACE
+========================================= */
+
+:root {
+  color-scheme: dark;
+  --bg: #16090a;
+  --panel: #251012;
+  --panel2: #38181b;
+  --text: #ffeaec;
+  --muted: #b2898d;
+  --line: #50262a;
+  --accent: #ff3547;
+  --cyan: #e92738;
+  --blue: #ff2438;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   CHAT PRINCIPAL
+========================================= */
+
+.app {
+  height: 100dvh;
+  display: flex;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 80% 0%, #49101533, transparent 45%),
+    var(--bg);
+}
+
+.sidebar {
+  width: 260px;
+  flex: none;
+  background: #200c0e;
+  padding: 18px 13px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #481e22;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 750;
+  letter-spacing: .8px;
+  padding: 2px 8px 22px;
+}
+
+.brand small {
+  display: block;
+  font-size: 10px;
+  color: var(--cyan);
+  letter-spacing: 2px;
+}
+
+.brand-mark,
+.welcome-logo {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #ffe9eb, #ff3749);
+  color: #1e0709;
+  font-weight: 900;
+  border-radius: 12px;
+  box-shadow: 0 0 18px #ff253945;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+}
+
+.new-chat {
+  height: 43px;
+  border: 1px solid #5e3034;
+  background: #301215;
+  color: var(--text);
+  border-radius: 9px;
+  text-align: left;
+  padding: 0 12px;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.new-chat:hover,
+.suggestion:hover,
+.icon-btn:hover {
+  background: #4b2024;
+}
+
+.project-open-btn {
+  width: 100%;
+  min-height: 43px;
+  margin-top: 9px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #911722;
+  border-radius: 9px;
+  color: #ffb8be;
+  background: linear-gradient(110deg, #431015, #4b1217);
+  cursor: pointer;
+  transition: .2s;
+}
+
+.project-open-btn:hover {
+  border-color: var(--cyan);
+  box-shadow: 0 0 15px #ff223625;
+}
+
+.side-label {
+  font-size: 10px;
+  color: #a27175;
+  letter-spacing: 1.2px;
+  margin: 27px 9px 9px;
+}
+
+.chat-list {
+  overflow: auto;
+  flex: 1;
+}
+
+.chat-item {
+  padding: 10px;
+  border-radius: 8px;
+  color: #f4d7da;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.chat-item:hover,
+.chat-item.active {
+  background: #401c1f;
+}
+
+.side-bottom {
+  border-top: 1px solid #4a2427;
+  padding-top: 13px;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #56262a;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.user-chip b,
+.user-chip small {
+  display: block;
+}
+
+.user-chip small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* =========================================
+   CHAT - PANEL CENTRAL
+========================================= */
+
+.main {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.topbar {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  padding: 0 22px;
+  border-bottom: 1px solid #472024;
+  background: #210c0e;
+}
+
+.top-spacer {
+  flex: 1;
+}
+
+.icon-btn {
+  border: 0;
+  color: #ffdcdf;
+  background: transparent;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.menu-btn,
+.mobile-brand {
+  display: none;
+}
+
+.conversation {
+  flex: 1;
+  overflow-y: auto;
+  padding: 35px 18px 20px;
+}
+
+.welcome {
+  max-width: 720px;
+  margin: 9vh auto 0;
+  text-align: center;
+}
+
+.welcome-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 17px;
+  font-size: 25px;
+  margin: 0 auto 20px;
+}
+
+.welcome h1 {
+  font-size: 29px;
+  letter-spacing: -.7px;
+  margin: 0 0 8px;
+}
+
+.welcome p {
+  color: var(--muted);
+  margin: 0 auto 28px;
+  max-width: 500px;
+}
+
+.suggestions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  text-align: left;
+}
+
+.suggestion {
+  background: #2b1113;
+  border: 1px solid #5b2b2f;
+  border-radius: 12px;
+  color: var(--text);
+  padding: 14px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.suggestion b,
+.suggestion span {
+  display: block;
+}
+
+.suggestion b {
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+.suggestion span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.messages {
+  max-width: 790px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.message {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+}
+
+.message.user {
+  justify-content: flex-end;
+}
+
+.message.assistant {
+  display: grid;
+  grid-template-columns: 29px minmax(0, 1fr);
+  column-gap: 13px;
+  row-gap: 4px;
+}
+
+.message .bubble {
+  max-width: min(85%, 680px);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message.user .bubble {
+  background: #401b1e;
+  border: 1px solid #5b2a2e;
+  border-radius: 18px;
+  padding: 11px 16px;
+}
+
+.message.assistant .bubble {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  max-width: none;
+  padding: 4px 0;
+}
+
+.message.assistant .who {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.message.assistant .model-meta,
+.message.assistant .source-citations,
+.message.assistant .source-status {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.message .who {
+  width: 29px;
+  height: 29px;
+  flex: none;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: #ffd9dc;
+  color: #1e0709;
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.message pre {
+  white-space: pre-wrap;
+  overflow-x: auto;
+  background: #160809;
+  border: 1px solid #57292d;
+  border-radius: 9px;
+  padding: 13px;
+}
+
+.message code {
+  font-family: ui-monospace, monospace;
+  font-size: .9em;
+}
+
+.typing {
+  color: var(--muted);
+}
+
+/* =========================================
+   CHAT - CAJA DE MENSAJES
+========================================= */
+
+.composer-wrap {
+  padding: 12px 18px 15px;
+  background: linear-gradient(transparent, var(--bg) 18%);
+}
+
+.composer {
+  max-width: 790px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  background: #331417;
+  border: 1px solid #5e3034;
+  border-radius: 25px;
+  padding: 10px 11px 10px 18px;
+}
+
+.composer:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 14px #ff283b20;
+}
+
+textarea {
+  resize: none;
+  max-height: 180px;
+  min-height: 27px;
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--text);
+  font: inherit;
+  padding: 3px 0;
+}
+
+textarea::placeholder {
+  color: #ae8286;
+}
+
+.send-btn {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffe6e8, #ff3648);
+  color: #1e0709;
+  font-size: 23px;
+  font-weight: 700;
+  cursor: pointer;
+  flex: none;
+}
+
+.send-btn:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.disclaimer {
+  text-align: center;
+  color: #a17579;
+  font-size: 10px;
+  margin-top: 8px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #521c21;
+  border: 1px solid #bd323f;
+  padding: 10px 15px;
+  border-radius: 9px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+  font-size: 13px;
+  z-index: 30;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+/* =========================================
+   TARJETAS DE CÓDIGO
+========================================= */
+
+.code-result-card {
+  width: 100%;
+  margin: 18px 0;
+  overflow: hidden;
+  background: #281012;
+  border: 1px solid #5e292e;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px #0005;
+  animation: codeCardIn .3s ease;
+}
+
+@keyframes codeCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.code-result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 13px 15px;
+  background: #38171a;
+  border-bottom: 1px solid #582b2f;
+}
+
+.code-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .3px;
+}
+
+.code-status.success {
+  color: #55dfb1;
+}
+
+.code-status.error {
+  color: #ff626f;
+}
+
+.code-result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 13px 15px 5px;
+  color: #c7aaad;
+  font-size: 12px;
+}
+
+.code-result-preview {
+  margin: 10px 13px !important;
+  padding: 14px !important;
+  max-height: 260px;
+  overflow: auto;
+  background: #160809 !important;
+  border: 1px solid #57292d !important;
+  border-radius: 10px !important;
+  color: #f5d5d8;
+  font-size: 12px;
+  line-height: 1.7;
+  tab-size: 2;
+  white-space: pre !important;
+}
+
+.code-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 13px 14px;
+}
+
+.code-result-actions button {
+  min-height: 36px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  border: 1px solid #6b3439;
+  background: #421b1f;
+  color: #f7e5e7;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.code-result-actions button:hover {
+  background: #5b262b;
+  border-color: #ff4b5b;
+}
+
+.code-result-actions .code-copy-btn {
+  background: #176b4b;
+  border-color: #238b63;
+  color: white;
+}
+
+.code-result-actions .code-copy-btn:hover {
+  background: #20865e;
+}
+
+.code-result-actions .code-download-btn {
+  background: #831721;
+  border-color: #a82834;
+  color: white;
+}
+
+.code-result-actions .code-download-btn:hover {
+  background: #a9202c;
+}
+
+.code-result-actions .code-more-btn {
+  background: transparent;
+  border-color: #774045;
+  color: #ff9ca5;
+}
+
+.code-error-card {
+  margin: 15px 0;
+  padding: 14px;
+  background: #281418;
+  border: 1px solid #79333d;
+  border-radius: 11px;
+  color: #ff9ca5;
+}
+
+.assistant-text {
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+
+.code-result-preview::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.code-result-preview::-webkit-scrollbar-thumb {
+  background: #6b4044;
+  border-radius: 10px;
+}
+
+/* =========================================
+   DARK IA 1.0 — PROJECT STUDIO
+========================================= */
+
+.project-workspace {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #ffeaec;
+  background:
+    radial-gradient(ellipse at 50% -20%, #6a171e55, transparent 55%),
+    #170809;
+  font-family: system-ui, sans-serif;
+}
+
+/* Barra superior */
+
+.project-topbar {
+  min-height: 62px;
+  padding: 10px 17px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #260d0f;
+  border-bottom: 1px solid #57262a;
+  box-shadow: 0 5px 20px #0003;
+  z-index: 2;
+}
+
+.project-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.project-brand::before {
+  content: "</>";
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  flex: none;
+  color: #210608;
+  background: linear-gradient(135deg, #ff4d5d, #ff384a);
+  border-radius: 10px;
+  font-size: 12px;
+  box-shadow: 0 0 16px #ff283b50;
+}
+
+.project-brand small {
+  display: block;
+  color: #ff5564;
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.project-top-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.project-action {
+  min-height: 36px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid #6d3035;
+  background: #3b1518;
+  color: #ffdcdf;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.project-action:hover {
+  background: #592025;
+  border-color: #ff3648;
+}
+
+#saveProject {
+  background: #3b1216;
+  border-color: #7d1821;
+  color: #ff9da6;
+}
+
+#previewProject {
+  background: #69121a;
+  border-color: #cb2433;
+  color: #ffd4d8;
+}
+
+#closeProjects {
+  background: #2b1c2a;
+  border-color: #70405c;
+  color: #ffc6df;
+}
+
+/* Distribución del Studio */
+
+.project-layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 205px minmax(250px, 1fr) minmax(280px, 1fr);
+  gap: 10px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+/* Paneles */
+
+.file-explorer,
+.project-editor,
+.project-preview {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #291012;
+  border: 1px solid #58262b;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px #0002;
+}
+
+/* Explorador */
+
+.explorer-heading,
+.editor-heading,
+.preview-heading {
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 13px;
+  background: #381518;
+  border-bottom: 1px solid #58292d;
+  color: #ffdcdf;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.project-name {
+  padding: 13px 12px 9px;
+  color: #ff707d;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.project-file-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 5px 7px;
+}
+
+.project-file-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 37px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #ddb8bb;
+  text-align: left;
+  font-size: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-file-item:hover {
+  background: #43191d;
+  color: white;
+}
+
+.project-file-item.active {
+  background: #50171c;
+  border-color: #99242f;
+  color: #ff8c96;
+}
+
+.file-icon {
+  flex: none;
+  font-size: 14px;
+}
+
+.empty-files {
+  padding: 18px 10px;
+  color: #a47478;
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.7;
+}
+
+/* Editor */
+
+.editor-heading {
+  flex-wrap: wrap;
+}
+
+#activeFileName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#editorLanguage {
+  color: #ff6472;
+  font-size: 10px;
+}
+
+#projectCodeEditor {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  resize: none;
+  outline: none;
+  border: 0;
+  border-radius: 0;
+  padding: 17px;
+  background:
+    linear-gradient(90deg, #2b1012, #210b0d);
+  color: #ffd9dc;
+  caret-color: #ff394b;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.75;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+}
+
+#projectCodeEditor:focus {
+  box-shadow: inset 0 0 0 1px #871e27;
+}
+
+#projectCodeEditor::placeholder {
+  color: #96666a;
+}
+
+.editor-footer {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #301215;
+  border-top: 1px solid #54262a;
+  color: #b48186;
+  font-size: 10px;
+}
+
+/* Vista previa */
+
+.preview-heading {
+  color: #ffbcc2;
+}
+
+.preview-content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 8px;
+  background:
+    radial-gradient(ellipse at top, #4a181d, transparent 70%),
+    #1c0a0c;
+}
+
+#projectPreviewFrame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  border: 1px solid #633438;
+  border-radius: 7px;
+  background: #fff;
+}
+
+/* Scrollbars del Studio */
+
+.project-file-list::-webkit-scrollbar,
+#projectCodeEditor::-webkit-scrollbar,
+.preview-content::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.project-file-list::-webkit-scrollbar-thumb,
+#projectCodeEditor::-webkit-scrollbar-thumb,
+.preview-content::-webkit-scrollbar-thumb {
+  background: #6b3035;
+  border-radius: 10px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+  .project-layout {
+    grid-template-columns: 175px minmax(220px, 1fr);
+    grid-template-rows: minmax(300px, 1fr) minmax(280px, .8fr);
+    overflow-y: auto;
+  }
+
+  .file-explorer {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  .project-editor {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .project-preview {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+/* =========================================
+   CELULARES
+========================================= */
+
+@media (max-width: 700px) {
+  .sidebar {
+    position: fixed;
+    z-index: 5;
+    inset: 0 auto 0 0;
+    transform: translateX(-105%);
+    transition: transform .2s;
+    width: 275px;
+    box-shadow: 15px 0 45px #0008;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .topbar {
+    height: 52px;
+    padding: 0 12px;
+  }
+
+  .menu-btn,
+  .mobile-brand {
+    display: block;
+  }
+
+  .mobile-brand {
+    font-weight: 700;
+    margin-left: 9px;
+  }
+
+  .online-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #63c58b;
+    border-radius: 50%;
+    margin-left: 5px;
+  }
+
+  .conversation {
+    padding: 25px 15px 15px;
+  }
+
+  .welcome {
+    margin-top: 8vh;
+  }
+
+  .welcome h1 {
+    font-size: 24px;
+  }
+
+  .welcome p {
+    font-size: 13px;
+  }
+
+  .suggestions {
+    grid-template-columns: 1fr;
+  }
+
+  .suggestion {
+    padding: 11px;
+  }
+
+  .composer-wrap {
+    padding: 9px 10px 12px;
+  }
+
+  .message .bubble {
+    max-width: 88%;
+  }
+
+  .code-result-card {
+    border-radius: 12px;
+    margin: 14px 0;
+  }
+
+  .code-result-header {
+    padding: 11px;
+  }
+
+  .code-result-preview {
+    margin: 8px !important;
+    padding: 10px !important;
+    font-size: 11px;
+  }
+
+  .code-result-actions {
+    padding: 9px;
+  }
+
+  .code-result-actions button {
+    flex: 1;
+    min-width: 85px;
+    padding: 9px 7px;
+  }
+
+  /* Studio móvil */
+
+  .project-topbar {
+    min-height: 58px;
+    padding: 8px 10px;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .project-brand {
+    font-size: 12px;
+    gap: 7px;
+  }
+
+  .project-brand::before {
+    width: 30px;
+    height: 30px;
+  }
+
+  .project-brand small {
+    font-size: 8px;
+  }
+
+  .project-top-actions {
+    gap: 5px;
+  }
+
+  .project-action {
+    min-height: 34px;
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  .project-layout {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    gap: 9px;
+    padding: 8px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .file-explorer {
+    flex: none;
+    min-height: 125px;
+    max-height: 170px;
+  }
+
+  .project-file-list {
+    max-height: 105px;
+  }
+
+  .project-editor {
+    flex: none;
+    min-height: 340px;
+  }
+
+  #projectCodeEditor {
+    flex: none;
+    height: 290px;
+    min-height: 290px;
+    font-size: 12px;
+    padding: 12px;
+  }
+
+  .project-preview {
+    flex: none;
+    min-height: 370px;
+  }
+
+  .preview-content {
+    min-height: 320px;
+  }
+
+  #projectPreviewFrame {
+    height: 310px;
+    min-height: 310px;
+  }
+}
+
+/* =========================================
+   PANTALLAS MUY PEQUEÑAS
+========================================= */
+
+@media (max-width: 380px) {
+  .project-topbar {
+    align-items: flex-start;
+  }
+
+  .project-top-actions {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+  }
+
+  .project-action {
+    flex: 1;
+  }
+
+  .project-editor {
+    min-height: 320px;
+  }
+
+  #projectCodeEditor {
+    height: 270px;
+    min-height: 270px;
+  }
+}
+
+/* =========================================
+   ANIMACIONES
+========================================= */
+
+@keyframes studioAppear {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}/* ===== DARK IA · Intro 2.0 — pegar AL FINAL de styles.css ===== */
 .intro-splash {
   background: #050506;
   /* Seguro: si app.js falla, la intro desaparece sola a los 6 s */
@@ -116,3 +1321,34 @@
 @keyframes intro-failsafe {
   50%, 100% { opacity: 0; visibility: hidden; }
 }
+
+
+.project-workspace {
+  animation: studioAppear .2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+   }
+     
+
+
+/* Herramientas del chat y accesibilidad móvil */
+.chat-search {
+  width: 100%;
+  min-height: 38px;
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border: 1px solid #4a2733;
+  border-radius: 9px;
+  background: #120d12;
+  color: var(--text);
+  font: inherit;
+}
+
+.chat-too
