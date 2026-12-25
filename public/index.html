@@ -6,7 +6,127 @@
   <meta name="theme-color" content="#090d16">
   <meta name="description" content="DARK IA 1.0: asistente conversacional gratuito en modo invitado, con chats guardados en este navegador.">
   <title>DARK IA 1.0</title>
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=2">
+  <style>
+/* ===== DARK IA · Intro 2.0 — pegar AL FINAL de styles.css ===== */
+.intro-splash {
+  background: #050506;
+  /* Seguro: si app.js falla, la intro desaparece sola a los 6 s */
+  animation: intro-failsafe .4s linear 6s forwards;
+}
+/* Profundidad: halo gris que se desplaza lentamente */
+.intro-splash::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 42% 26% at 50% 46%, #30323a 0%, transparent 100%),
+    radial-gradient(ellipse 60% 18% at 50% 68%, #17181d 0%, transparent 100%);
+  animation: intro-depth 3s cubic-bezier(.2,.6,.2,1) both;
+}
+/* Viñeta cinematográfica */
+.intro-splash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 40%, #000c 100%);
+}
+.intro-wordmark {
+  z-index: 1;
+  font-family: system-ui, Roboto, "Segoe UI", sans-serif;
+  font-size: clamp(2.6rem, 12vw, 7rem);
+  font-weight: 900;
+  letter-spacing: .07em;
+  transition: transform .45s cubic-bezier(.4,0,.7,.2), opacity .35s ease;
+}
+.intro-letter {
+  color: #9b9ea8;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  animation: intro-letter-light 1.1s cubic-bezier(.16,1,.3,1) var(--letter-delay) both;
+}
+/* Destello blanco que recorre el logo letra a letra */
+.intro-letter::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #fff;
+  text-shadow: 0 0 18px #ffffff66;
+  opacity: 0;
+  animation: intro-glint .8s ease-out calc(var(--letter-delay) + .55s) forwards;
+}
+.intro-letter:nth-child(1)::after { content: "D"; }
+.intro-letter:nth-child(2)::after { content: "A"; }
+.intro-letter:nth-child(3)::after { content: "R"; }
+.intro-letter:nth-child(4)::after { content: "K"; }
+.intro-letter:nth-child(6)::after { content: "I"; }
+.intro-letter:nth-child(7)::after { content: "A"; }
+/* Línea de firma con un toque rojo de la marca */
+.intro-wordmark::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -.3em;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #6d7079 25%, #f34d60 50%, #6d7079 75%, transparent);
+  animation: intro-line .9s cubic-bezier(.16,1,.3,1) 1s both;
+}
+.intro-wordmark::after {
+  content: "";
+  position: absolute;
+  top: auto;
+  left: 0;
+  bottom: calc(-.3em - 1px);
+  width: 30%;
+  height: 3px;
+  opacity: 0;
+  filter: none;
+  mix-blend-mode: normal;
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+  animation: intro-neon-sweep 1.85s cubic-bezier(.45,0,.25,1) .28s both;
+}
+/* Entrada a la interfaz: el logo avanza y se disuelve */
+.intro-splash.is-exiting .intro-wordmark { transform: scale(1.12); opacity: 0; }
+.intro-skip {
+  z-index: 2;
+  min-height: 44px;
+  border-color: #33353d;
+  border-radius: 999px;
+  background: #101116;
+  color: #b9bcc4;
+}
+.intro-skip:hover { border-color: #777a84; background: #191a20; color: #fff; }
+.intro-skip:focus-visible { outline-color: #fff; }
+
+@keyframes intro-letter-light {
+  from { opacity: 0; transform: translate3d(0, .28em, 0) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes intro-glint {
+  0% { opacity: 0; }
+  35% { opacity: 1; }
+  100% { opacity: .75; }
+}
+@keyframes intro-neon-sweep {
+  0% { transform: translateX(0); opacity: 0; }
+  30%, 80% { opacity: 1; }
+  100% { transform: translateX(233%); opacity: 0; }
+}
+@keyframes intro-line {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes intro-depth {
+  from { opacity: 0; transform: translate3d(0, 4%, 0) scale(.9); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes intro-failsafe {
+  50%, 100% { opacity: 0; visibility: hidden; }
+}
+  </style>
 </head>
 <body>
   <div class="intro-splash" id="introSplash" role="group" aria-label="Animación de entrada de DARK IA">
