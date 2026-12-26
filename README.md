@@ -30,7 +30,4 @@ El texto enviado al asistente se procesa en el servidor y puede enviarse a OpenR
 El servidor limita el catálogo a modelos que el proveedor etiqueta con precio cero y no usa fallback a opciones de pago. OpenRouter requiere una clave de servidor. Cuando se activa «Fuentes en vivo», se consultan repositorios públicos de GitHub y Stack Overflow, con límites y timeout. No es búsqueda general ni acceso a repositorios privados. Consulta [Fuentes y modelos](docs/SOURCES_AND_MODELS.md).
 
 El repositorio DARK_IA es público en GitHub; el modo invitado no oculta su código fuente.
-# DARK IA (Next.js)
-Usa un repositorio NUEVO.
-Render Web Service: Build `npm install && npm run build`, Start `npm start`.
-Variables: STRIPE_SECRET_KEY (sk_test_...) y APP_URL.
+
