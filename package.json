@@ -1,21 +1,2 @@
-{
-  "name": "dark-ia",
-  "version": "1.0.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js",
-    "test": "node --test"
-  },
-  "engines": {
-    "node": ">=20"
-  },
-  "dependencies": {
-    "dotenv": "^16.4.7",
-    "express": "^4.21.2",
-    "express-rate-limit": "^8.7.5",
-    "typescript": "^5.9.3",
-    "stripe": "^23.4.0"
-  }
-}
+{"name":"dark-ia-web","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next start"},"engines":{"node":">=20"},
+"dependencies":{"next":"^15.5.7","react":"^19.2.1","react-dom":"^19.2.1","lucide-react":"^0.469.0","@radix-ui/react-switch":"^1.1.2","clsx":"^2.1.1","tailwind-merge":"^3.0.0","stripe":"^23.4.0","tailwindcss":"^4.1.0","@tailwindcss/postcss":"^4.1.0","typescript":"^5.9.3","@types/react":"^19.0.0","@types/node":"^22.0.0"}}
